@@ -1,590 +1,758 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PanoptAI — AI Usage Monitoring &amp; Compliance Ledger</title>
-  <meta name="description" content="Monitor and govern employee AI usage across ChatGPT, Claude, Cursor and Gemini. PanoptAI gives security and compliance teams one audit-ready ledger." />
-  <link rel="canonical" href="https://www.panoptai.io/" />
-  <meta name="robots" content="index, follow, max-image-preview:large" />
-  <meta name="theme-color" content="#0a0b0f" />
-  <meta name="color-scheme" content="dark" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://panoptai-contact.netlify.app; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panoptai — Website security for the age of AI</title>
+    <meta
+      name="description"
+      content="Your website can look normal while malicious scripts steal data or redirect visitors. Get early access to Panoptai website monitoring."
+    />
+    <link rel="canonical" href="https://www.panoptai.io/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="theme-color" content="#08090a" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://panoptai-contact.netlify.app; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
 
-  <!-- Icons -->
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css" />
 
-  <!-- Open Graph / Twitter -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="PanoptAI" />
-  <meta property="og:title" content="PanoptAI — AI Usage Monitoring &amp; Compliance Ledger" />
-  <meta property="og:description" content="Every AI interaction. One audit-ready ledger. Capture, classify and govern how your employees use ChatGPT, Claude, Cursor, Gemini and more." />
-  <meta property="og:url" content="https://www.panoptai.io/" />
-  <meta property="og:image" content="https://www.panoptai.io/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="PanoptAI — Every AI interaction. One audit-ready ledger." />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="PanoptAI — AI Usage Monitoring &amp; Compliance Ledger" />
-  <meta name="twitter:description" content="Every AI interaction. One audit-ready ledger. Capture, classify and govern how your employees use ChatGPT, Claude, Cursor, Gemini and more." />
-  <meta name="twitter:image" content="https://www.panoptai.io/og-image.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Panoptai" />
+    <meta property="og:title" content="Panoptai — Website security for the age of AI" />
+    <meta
+      property="og:description"
+      content="Attackers can use AI to write code that steals card details while your checkout looks unchanged. Panoptai alerts you to suspicious changes and shows you where to act."
+    />
+    <meta property="og:url" content="https://www.panoptai.io/" />
+    <meta property="og:image" content="https://www.panoptai.io/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Panoptai — Your website looks safe. Is it?" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Panoptai — Website security for the age of AI" />
+    <meta
+      name="twitter:description"
+      content="Attackers can use AI to write code that steals card details while your checkout looks unchanged. Panoptai alerts you to suspicious changes and shows you where to act."
+    />
+    <meta name="twitter:image" content="https://www.panoptai.io/og-image.png" />
 
-  <!-- Structured data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
+    <script type="application/ld+json">
       {
-        "@type": "Organization",
-        "@id": "https://www.panoptai.io/#organization",
-        "name": "PanoptAI",
-        "url": "https://www.panoptai.io/",
-        "logo": "https://www.panoptai.io/apple-touch-icon.png",
-        "description": "PanoptAI is the AI usage compliance ledger for enterprise governance."
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://www.panoptai.io/#website",
-        "url": "https://www.panoptai.io/",
-        "name": "PanoptAI",
-        "publisher": { "@id": "https://www.panoptai.io/#organization" },
-        "inLanguage": "en"
-      },
-      {
-        "@type": "SoftwareApplication",
-        "name": "PanoptAI",
-        "url": "https://www.panoptai.io/",
-        "applicationCategory": "SecurityApplication",
-        "operatingSystem": "Web, Chrome, Edge",
-        "description": "Captures, classifies and governs employee AI usage across ChatGPT, Claude, Cursor, Gemini and other AI tools, and stores it in an audit-ready ledger with policy evaluation and risk scoring.",
-        "publisher": { "@id": "https://www.panoptai.io/#organization" },
-        "offers": [
-          { "@type": "Offer", "name": "Audit", "price": "0", "priceCurrency": "USD", "description": "14-day read-only deployment, up to 5 users." },
-          { "@type": "Offer", "name": "Govern", "price": "12", "priceCurrency": "USD", "description": "Per user per month." }
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.panoptai.io/#organization",
+            "name": "Panoptai",
+            "url": "https://www.panoptai.io/",
+            "logo": "https://www.panoptai.io/apple-touch-icon.png",
+            "description": "Panoptai is building website monitoring that alerts site owners and agencies to suspicious script, form and redirect changes."
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.panoptai.io/#website",
+            "url": "https://www.panoptai.io/",
+            "name": "Panoptai",
+            "publisher": { "@id": "https://www.panoptai.io/#organization" },
+            "inLanguage": "en"
+          }
         ]
       }
-    ]
-  }
-  </script>
-
-  <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <!-- NAV -->
-  <header class="nav">
-    <nav class="nav-inner" aria-label="Primary">
-      <a href="/" class="logo">
-        <span class="logo-icon" aria-hidden="true">⬡</span>
-        <span class="logo-text">Panopt<span class="logo-ai">AI</span></span>
-      </a>
-      <ul class="nav-links" id="nav-menu">
-        <li><a href="#problem">Problem</a></li>
-        <li><a href="#how-it-works">How it works</a></li>
-        <li><a href="#features">Features</a></li>
-        <li><a href="#privacy">Privacy</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-      </ul>
-      <div class="nav-cta">
-        <a href="#contact" class="btn btn-ghost">Sign in</a>
-        <a href="#contact" class="btn btn-primary">Request access</a>
-      </div>
-      <button type="button" class="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-      </button>
-    </nav>
-  </header>
-
-  <main id="main">
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg-grid" aria-hidden="true"></div>
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="container">
-      <div class="hero-badge">
-        <span class="badge-dot" aria-hidden="true"></span>
-        Now in private beta — limited access available
-      </div>
-      <h1 class="hero-title">
-        Every AI interaction.<br />
-        <span class="gradient-text">One audit-ready ledger.</span>
-      </h1>
-      <p class="hero-sub">
-        PanoptAI is the system of record for enterprise AI usage. Capture, classify, and govern how your employees and systems use AI across every tool — ChatGPT, Claude, Cursor, Gemini, and beyond.
-      </p>
-      <div class="hero-actions">
-        <a href="#contact" class="btn btn-primary btn-lg">Request early access</a>
-        <a href="#how-it-works" class="btn btn-ghost btn-lg">See how it works →</a>
-      </div>
-      <div class="hero-stat-row">
-        <div class="hero-stat">
-          <span class="stat-num">12+</span>
-          <span class="stat-label">AI surfaces captured</span>
+    </script>
+  </head>
+  <body>
+    <main id="top">
+      <header>
+        <div class="wrap bar">
+          <a class="brand" href="#top" aria-label="Panoptai home"
+            ><svg width="44" height="36" viewBox="0 0 52 42" fill="none" aria-hidden="true">
+              <path d="M2 21C9 10 17 5 26 5S43 10 50 21C43 32 35 37 26 37S9 32 2 21Z" stroke="currentColor" stroke-width="3.7"></path>
+              <circle cx="26" cy="21" r="10.6" stroke="currentColor" stroke-width="3.6"></circle>
+              <circle cx="26" cy="21" r="5.1" fill="currentColor"></circle></svg
+            >Panoptai</a
+          >
+          <nav id="nav"><a href="#threats">The threat</a><a href="#protection">How it works</a><a href="#faq">FAQ</a></nav>
+          <a class="cta" href="#early-access">Get early access</a
+          ><button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-menu"
+              aria-hidden="true"
+            >
+              <path d="M4 5h16"></path>
+              <path d="M4 12h16"></path>
+              <path d="M4 19h16"></path>
+            </svg>
+          </button>
         </div>
-        <div class="hero-stat-divider" aria-hidden="true"></div>
-        <div class="hero-stat">
-          <span class="stat-num">0</span>
-          <span class="stat-label">Raw prompts stored by default</span>
-        </div>
-        <div class="hero-stat-divider" aria-hidden="true"></div>
-        <div class="hero-stat">
-          <span class="stat-num">Real-time</span>
-          <span class="stat-label">Policy evaluation</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- LOGO BAR -->
-  <section class="logo-bar" aria-label="Supported AI tools">
-    <div class="container">
-      <p class="logo-bar-label">Monitors activity across</p>
-      <div class="logo-bar-items">
-        <span class="tool-badge">ChatGPT</span>
-        <span class="tool-badge">Claude</span>
-        <span class="tool-badge">Gemini</span>
-        <span class="tool-badge">Cursor</span>
-        <span class="tool-badge">Windsurf</span>
-        <span class="tool-badge">Copilot</span>
-        <span class="tool-badge">Perplexity</span>
-        <span class="tool-badge">Claude Code</span>
-        <span class="tool-badge">Internal APIs</span>
-        <span class="tool-badge tool-badge-more">+ any AI surface</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROBLEM -->
-  <section class="section" id="problem">
-    <div class="container">
-      <div class="section-label">The problem</div>
-      <h2 class="section-title">AI adoption is accelerating.<br />Governance isn't.</h2>
-      <p class="section-sub">Your employees are using dozens of AI tools. You have no idea what they're sending — or to whom.</p>
-
-      <div class="problem-grid">
-        <div class="problem-card">
-          <div class="problem-icon" aria-hidden="true">⚠</div>
-          <h3>No unified visibility</h3>
-          <p>ChatGPT, Claude, Cursor, and internal APIs each have separate logs — if any at all. There is no single view of AI activity across your organisation.</p>
-        </div>
-        <div class="problem-card">
-          <div class="problem-icon" aria-hidden="true">🔓</div>
-          <h3>Sensitive data leakage</h3>
-          <p>PII, source code, contracts, and credentials are entering third-party AI systems every day. Most companies find out after the fact — or never.</p>
-        </div>
-        <div class="problem-card">
-          <div class="problem-icon" aria-hidden="true">👤</div>
-          <h3>Shadow AI usage</h3>
-          <p>Employees use personal accounts, unapproved tools, and browser extensions outside IT visibility. Your DLP doesn't see it. Neither does your SIEM.</p>
-        </div>
-        <div class="problem-card">
-          <div class="problem-icon" aria-hidden="true">📋</div>
-          <h3>No audit trail</h3>
-          <p>When an incident happens — a data breach, a compliance query, an IP dispute — you have no reliable record of what was sent to which AI, by whom, and when.</p>
-        </div>
-      </div>
-
-      <div class="callout">
-        <span class="callout-icon" aria-hidden="true">💡</span>
-        <p>OpenAI and Anthropic only log activity <em>inside their own platforms</em>. No vendor provides cross-tool governance. <strong>That gap is your exposure.</strong></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- HOW IT WORKS -->
-  <section class="section section-dark" id="how-it-works">
-    <div class="container">
-      <div class="section-label">How it works</div>
-      <h2 class="section-title">Every interaction becomes<br />a ledger entry.</h2>
-      <p class="section-sub">A six-stage pipeline turns raw AI activity into structured, policy-evaluated, audit-ready records.</p>
-
-      <div class="pipeline">
-        <div class="pipeline-step">
-          <div class="pipeline-num">01</div>
-          <div class="pipeline-content">
-            <h3>Capture</h3>
-            <p>Browser extension, Claude Code hooks, API gateway, and agent transcripts collect interactions at the source — across every tool and surface.</p>
+      </header>
+      <div class="hero">
+        <div class="wrap heroInner">
+          <div class="visual" aria-hidden="true">
+            <canvas></canvas>
+            <div class="orbit"></div>
+            <div class="reticle"><i></i><i></i><i></i><i></i></div>
           </div>
-        </div>
-        <div class="pipeline-arrow" aria-hidden="true">→</div>
-        <div class="pipeline-step">
-          <div class="pipeline-num">02</div>
-          <div class="pipeline-content">
-            <h3>Normalize</h3>
-            <p>Each event is standardised into a common schema regardless of which AI tool produced it. One format. One store.</p>
-          </div>
-        </div>
-        <div class="pipeline-arrow" aria-hidden="true">→</div>
-        <div class="pipeline-step">
-          <div class="pipeline-num">03</div>
-          <div class="pipeline-content">
-            <h3>Enrich</h3>
-            <p>Workers classify sensitivity (PII, secrets, IP, code), identify the tool and model, resolve user identity, and compute a risk score.</p>
-          </div>
-        </div>
-        <div class="pipeline-arrow" aria-hidden="true">→</div>
-        <div class="pipeline-step">
-          <div class="pipeline-num">04</div>
-          <div class="pipeline-content">
-            <h3>Evaluate</h3>
-            <p>Each record is checked against your policy engine in real time. Violations trigger alerts. High-risk interactions can be blocked at the proxy layer.</p>
-          </div>
-        </div>
-        <div class="pipeline-arrow" aria-hidden="true">→</div>
-        <div class="pipeline-step">
-          <div class="pipeline-num">05</div>
-          <div class="pipeline-content">
-            <h3>Store</h3>
-            <p>The enriched record is appended to the immutable ledger. Raw content is never required — metadata, hashes, and risk signals are sufficient for most compliance needs.</p>
-          </div>
-        </div>
-        <div class="pipeline-arrow" aria-hidden="true">→</div>
-        <div class="pipeline-step">
-          <div class="pipeline-num">06</div>
-          <div class="pipeline-content">
-            <h3>Expose</h3>
-            <p>Dashboards, real-time alerts, and exportable reports give security, compliance, and leadership teams the visibility they need.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CAPTURE COVERAGE -->
-  <section class="section" id="capture">
-    <div class="container">
-      <div class="section-label">Capture strategy</div>
-      <h2 class="section-title">High-confidence coverage<br />across every major surface.</h2>
-      <p class="section-sub">You don't need to capture everything. You need to capture enough to know when something is wrong.</p>
-
-      <div class="capture-grid">
-        <div class="capture-group">
-          <div class="capture-group-label capture-group-primary">Core coverage (v1)</div>
-          <div class="capture-item">
-            <span class="capture-dot capture-dot-green" aria-hidden="true"></span>
-            <div>
-              <strong>Claude Code</strong>
-              <span>Hooks + session transcripts — full tool call visibility</span>
-            </div>
-          </div>
-          <div class="capture-item">
-            <span class="capture-dot capture-dot-green" aria-hidden="true"></span>
-            <div>
-              <strong>Browser AI tools</strong>
-              <span>Chrome extension — ChatGPT, Claude, Gemini, Copilot, Perplexity, and more</span>
-            </div>
-          </div>
-          <div class="capture-item">
-            <span class="capture-dot capture-dot-green" aria-hidden="true"></span>
-            <div>
-              <strong>API gateway</strong>
-              <span>Sanctioned OpenAI / Anthropic / Gemini API usage via proxy</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="capture-group">
-          <div class="capture-group-label capture-group-secondary">Expanding coverage</div>
-          <div class="capture-item">
-            <span class="capture-dot capture-dot-blue" aria-hidden="true"></span>
-            <div>
-              <strong>Cursor &amp; Windsurf</strong>
-              <span>Enterprise telemetry APIs</span>
-            </div>
-          </div>
-          <div class="capture-item">
-            <span class="capture-dot capture-dot-blue" aria-hidden="true"></span>
-            <div>
-              <strong>VS Code ecosystem</strong>
-              <span>Companion extension for Copilot and AI plugins</span>
-            </div>
-          </div>
-          <div class="capture-item">
-            <span class="capture-dot capture-dot-blue" aria-hidden="true"></span>
-            <div>
-              <strong>ChatGPT desktop</strong>
-              <span>Telemetry-based visibility</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="capture-group">
-          <div class="capture-group-label capture-group-future">Enterprise integrations</div>
-          <div class="capture-item">
-            <span class="capture-dot capture-dot-grey" aria-hidden="true"></span>
-            <div>
-              <strong>DLP / SIEM / CASB</strong>
-              <span>Bi-directional event feeds</span>
-            </div>
-          </div>
-          <div class="capture-item">
-            <span class="capture-dot capture-dot-grey" aria-hidden="true"></span>
-            <div>
-              <strong>Endpoint telemetry</strong>
-              <span>Full desktop agent coverage</span>
-            </div>
-          </div>
-          <div class="capture-item">
-            <span class="capture-dot capture-dot-grey" aria-hidden="true"></span>
-            <div>
-              <strong>Identity providers</strong>
-              <span>Okta, Azure AD, Google Workspace</span>
+          <div class="intro">
+            <p class="eyebrow">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-activity"
+                aria-hidden="true"
+              >
+                <path
+                  d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"
+                ></path></svg
+              >Website security in the AI era
+            </p>
+            <h1>Your website<br />looks safe.<br /><em>Is it?</em></h1>
+            <p class="copy">
+              Attackers can use AI to write code that steals card details while your checkout looks unchanged. Panoptai alerts you to
+              suspicious changes and shows you where to act.
+            </p>
+            <div class="signup" id="access" data-placement="hero">
+              <form aria-label="Panoptai early access">
+                <label class="input"
+                  ><svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.65"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-mail"
+                    aria-hidden="true"
+                  >
+                    <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
+                    <rect x="2" y="4" width="20" height="16" rx="2"></rect></svg
+                  ><input
+                    name="email"
+                    placeholder="Work email address"
+                    type="email"
+                    aria-label="Work email address"
+                    aria-describedby="hero-note"
+                    required
+                    maxlength="254"
+                    pattern=".+@.+[.].+"
+                    title="Enter your full email address, including the domain."
+                    autocomplete="email" /></label
+                ><input class="extra" aria-hidden="true" tabindex="-1" autocomplete="off" name="extra" /><button
+                  class="primary"
+                  type="submit"
+                >
+                  Get early access
+                </button>
+              </form>
+              <p class="note" id="hero-note">We’ll only email you about Panoptai early access.</p>
             </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- FEATURES -->
-  <section class="section section-dark" id="features">
-    <div class="container">
-      <div class="section-label">Features</div>
-      <h2 class="section-title">Everything your security and<br />compliance team needs.</h2>
-
-      <div class="features-grid">
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🔍</div>
-          <h3>Risk scoring</h3>
-          <p>Every interaction is scored low → critical based on data sensitivity, destination tool, user role, and policy match. Prioritise what matters.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🛡</div>
-          <h3>Policy engine</h3>
-          <p>Define rules for what can and cannot be sent to which AI tools. Violations are flagged in real time; enforcement can block at the proxy layer.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">📊</div>
-          <h3>Usage analytics</h3>
-          <p>Understand which teams use which tools, at what volume, and with what risk profile. Track adoption trends across the organisation.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🕵️</div>
-          <h3>Shadow AI detection</h3>
-          <p>Identify usage of unapproved AI tools and personal accounts outside IT visibility. Quantify your unmanaged AI surface.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🤖</div>
-          <h3>Agent monitoring</h3>
-          <p>Capture tool calls, file reads, code execution, and web actions taken by coding agents like Claude Code and Cursor Composer.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">📄</div>
-          <h3>Compliance reports</h3>
-          <p>Generate audit-ready exports for SOC 2, ISO 27001, GDPR reviews, and internal investigations. Timestamped, immutable, exportable.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🔔</div>
-          <h3>Real-time alerts</h3>
-          <p>Slack and email notifications for policy violations, high-risk events, and anomalous usage patterns as they happen.</p>
-        </div>
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">🔎</div>
-          <h3>Incident investigation</h3>
-          <p>Full session replay and timeline view for any user. When something goes wrong, you have the complete record to investigate.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRIVACY -->
-  <section class="section" id="privacy">
-    <div class="container">
-      <div class="section-label">Privacy by design</div>
-      <h2 class="section-title">"We are a governance layer.<br />Not a prompt warehouse."</h2>
-      <p class="section-sub">The biggest objection to AI monitoring is storing sensitive content in a third-party system. We designed the product around that constraint from day one.</p>
-
-      <div class="storage-modes">
-        <div class="storage-mode storage-mode-default">
-          <div class="storage-mode-badge">Default</div>
-          <h3>Metadata only</h3>
-          <p>No raw prompt content is stored. Only risk scores, classification labels, content hashes, user identity, tool, and timestamp. Sufficient for most compliance requirements.</p>
-        </div>
-        <div class="storage-mode">
-          <h3>Redacted content</h3>
-          <p>Sensitive values (PII, secrets, code tokens) are stripped before storage. Partial context is retained for policy review and investigation without raw exposure.</p>
-        </div>
-        <div class="storage-mode">
-          <h3>Customer-controlled storage</h3>
-          <p>Raw interaction data is stored in your own cloud environment (AWS S3, Azure Blob, GCP). PanoptAI stores only references and findings — not the content itself.</p>
-        </div>
-        <div class="storage-mode">
-          <h3>Self-hosted</h3>
-          <p>Full on-premise or VPC deployment for regulated industries. Zero data leaves your environment. Available for enterprise contracts.</p>
-        </div>
-      </div>
-
-      <div class="privacy-pillars">
-        <div class="privacy-pillar">
-          <span aria-hidden="true">🔐</span>
-          <span>Local inspection before upload</span>
-        </div>
-        <div class="privacy-pillar">
-          <span aria-hidden="true">🔒</span>
-          <span>Encryption in transit and at rest</span>
-        </div>
-        <div class="privacy-pillar">
-          <span aria-hidden="true">👁</span>
-          <span>Strict role-based access controls</span>
-        </div>
-        <div class="privacy-pillar">
-          <span aria-hidden="true">🗓</span>
-          <span>Configurable retention policies</span>
+      <div class="strip">
+        <div class="wrap signals">
+          <span
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-code-xml"
+              aria-hidden="true"
+            >
+              <path d="m18 16 4-4-4-4"></path>
+              <path d="m6 8-4 4 4 4"></path>
+              <path d="m14.5 4-5 16"></path></svg
+            >Script monitoring</span
+          ><span
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-earth"
+              aria-hidden="true"
+            >
+              <path d="M21.54 15H17a2 2 0 0 0-2 2v4.54"></path>
+              <path d="M7 3.34V5a3 3 0 0 0 3 3a2 2 0 0 1 2 2c0 1.1.9 2 2 2a2 2 0 0 0 2-2c0-1.1.9-2 2-2h3.17"></path>
+              <path d="M11 21.95V18a2 2 0 0 0-2-2a2 2 0 0 1-2-2v-1a2 2 0 0 0-2-2H2.05"></path>
+              <circle cx="12" cy="12" r="10"></circle></svg
+            >Domain tracking</span
+          ><span
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-scan-line"
+              aria-hidden="true"
+            >
+              <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+              <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+              <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+              <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+              <path d="M7 12h10"></path></svg
+            >Page change detection</span
+          ><span
+            ><svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-bell-ring"
+              aria-hidden="true"
+            >
+              <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
+              <path d="M22 8c0-2.3-.8-4.3-2-6"></path>
+              <path
+                d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"
+              ></path>
+              <path d="M4 2C2.8 3.7 2 5.7 2 8"></path></svg
+            >Threat alerts</span
+          >
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- POSITIONING -->
-  <section class="section section-dark" id="positioning">
-    <div class="container">
-      <div class="analogy-block">
-        <p class="analogy-label">The analogy that makes it click</p>
-        <div class="analogy-row">
-          <div class="analogy-item">
-            <span class="analogy-co">OpenAI / Anthropic</span>
-            <span class="analogy-is">are cloud providers</span>
+      <section class="block wrap demo" id="threats">
+        <div class="content">
+          <p class="eyebrow">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-triangle-alert"
+              aria-hidden="true"
+            >
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path>
+              <path d="M12 9v4"></path>
+              <path d="M12 17h.01"></path></svg
+            >The threat
+          </p>
+          <h2>One small change.<br />Real damage.</h2>
+          <p class="description">
+            AI helps attackers write and adapt malicious code faster. Once that code reaches your site, even a familiar page can put
+            customers at risk.
+          </p>
+          <div class="choices" role="group" aria-label="Explore threats">
+            <button type="button" aria-pressed="true">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-credit-card"
+                aria-hidden="true"
+              >
+                <rect width="20" height="14" x="2" y="5" rx="2"></rect>
+                <line x1="2" x2="22" y1="10" y2="10"></line></svg
+              >Checkout skimming<span></span></button
+            ><button type="button" aria-pressed="false">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-file-text"
+                aria-hidden="true"
+              >
+                <path
+                  d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+                ></path>
+                <path d="M14 2v5a1 1 0 0 0 1 1h5"></path>
+                <path d="M10 9H8"></path>
+                <path d="M16 13H8"></path>
+                <path d="M16 17H8"></path></svg
+              >Form hijacking<span></span></button
+            ><button type="button" aria-pressed="false">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-external-link"
+                aria-hidden="true"
+              >
+                <path d="M15 3h6v6"></path>
+                <path d="M10 14 21 3"></path>
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path></svg
+              >Hidden redirects<span></span>
+            </button>
           </div>
-          <div class="analogy-divider" aria-hidden="true">—</div>
-          <div class="analogy-item">
-            <span class="analogy-co">PanoptAI</span>
-            <span class="analogy-is">is Datadog + Okta + Splunk<br />for AI usage</span>
+        </div>
+        <div class="example" aria-live="polite">
+          <div class="exampleLabel">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-scan-line"
+              aria-hidden="true"
+            >
+              <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+              <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+              <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+              <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+              <path d="M7 12h10"></path></svg
+            >Illustrative scenario
+          </div>
+          <div class="browser">
+            <div class="address">
+              <i></i><i></i><i></i
+              ><span
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-lock-keyhole"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="16" r="1"></circle>
+                  <rect x="3" y="10" width="18" height="12" rx="2"></rect>
+                  <path d="M7 10V7a5 5 0 0 1 10 0v3"></path></svg
+                >shop.example/checkout</span
+              >
+            </div>
+            <div class="screen">
+              <b>Payment details</b><small>Card number</small>
+              <div>•••• •••• •••• 6412</div>
+              <strong>Pay €78.00</strong>
+            </div>
+          </div>
+          <div class="warning">
+            <div>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-bell-ring"
+                aria-hidden="true"
+              >
+                <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
+                <path d="M22 8c0-2.3-.8-4.3-2-6"></path>
+                <path
+                  d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"
+                ></path>
+                <path d="M4 2C2.8 3.7 2 5.7 2 8"></path></svg
+              >New script on checkout
+            </div>
+            <p>A payment page loaded unfamiliar code and contacted a new domain. Review the script before taking more payments.</p>
+          </div>
+          <p class="caption">Orders still go through. A hidden script could also send a copy of the card details to someone else.</p>
+        </div>
+      </section>
+      <div class="rule">
+        <section id="protection" class="wrap block protection">
+          <p class="eyebrow">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-shield-check"
+              aria-hidden="true"
+            >
+              <path
+                d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"
+              ></path>
+              <path d="m9 12 2 2 4-4"></path></svg
+            >How it works
+          </p>
+          <h2>How Panoptai fights back.</h2>
+          <div class="steps">
+            <article>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-radar"
+                aria-hidden="true"
+              >
+                <path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"></path>
+                <path d="M4 6h.01"></path>
+                <path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"></path>
+                <path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"></path>
+                <path d="M12 18h.01"></path>
+                <path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"></path>
+                <circle cx="12" cy="12" r="2"></circle>
+                <path d="m13.41 10.59 5.66-5.66"></path>
+              </svg>
+              <h3>Learn what belongs</h3>
+              <p>Verify your site and review the scripts, forms and services it uses. You decide which changes are expected.</p>
+            </article>
+            <article>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-scan-line"
+                aria-hidden="true"
+              >
+                <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                <path d="M7 12h10"></path>
+              </svg>
+              <h3>Spot the difference</h3>
+              <p>
+                Panoptai will revisit key pages in desktop and mobile browsers, checking for altered scripts, new destinations and
+                unexpected redirects.
+              </p>
+            </article>
+            <article>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-bell-ring"
+                aria-hidden="true"
+              >
+                <path d="M10.268 21a2 2 0 0 0 3.464 0"></path>
+                <path d="M22 8c0-2.3-.8-4.3-2-6"></path>
+                <path
+                  d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"
+                ></path>
+                <path d="M4 2C2.8 3.7 2 5.7 2 8"></path>
+              </svg>
+              <h3>Know what to do</h3>
+              <p>
+                Get an alert showing what changed, which pages are affected and what to check first. Share the details with your developer
+                to contain the risk.
+              </p>
+            </article>
+          </div>
+        </section>
+      </div>
+      <section class="wrap block faq" id="faq">
+        <div>
+          <p class="eyebrow">FAQ</p>
+          <h2>Common questions</h2>
+        </div>
+        <div>
+          <details>
+            <summary>
+              Is Panoptai available yet?<svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-chevron-down"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <p>
+              Panoptai is in development. Join the early access list and we’ll contact you when you can try it. Signing up saves your email
+              address and doesn’t start a website scan.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can Panoptai stop an attack?<svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-chevron-down"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <p>
+              The first release will focus on detection and alerts. An alert can arrive after a visitor has already been exposed. We plan to
+              help teams test browser policies that can block unapproved resources before they run. No monitoring tool catches every attack.
+            </p>
+          </details>
+          <details>
+            <summary>
+              How is this different from uptime monitoring?<svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-chevron-down"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <p>
+              An uptime monitor can tell you your checkout is responding. Panoptai will check what the page actually loads, where it sends
+              data and how that behaviour changes, even when the checkout still works.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can it tell if an attacker used AI?<svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-chevron-down"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <p>
+              No. The same change can be made by hand or with an AI tool. Panoptai will look for the consequences on your pages, regardless
+              of how the code was written.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Can I monitor sites for multiple clients?<svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-chevron-down"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <p>
+              We’re designing Panoptai for agencies as well as site owners. The plan is to group related alerts across your verified sites
+              so you can see which clients share an affected script.
+            </p>
+          </details>
+        </div>
+      </section>
+      <section class="bottom" id="early-access">
+        <div class="wrap">
+          <p class="eyebrow">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-activity"
+              aria-hidden="true"
+            >
+              <path
+                d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"
+              ></path></svg
+            >Early access
+          </p>
+          <h2>Don’t let a customer find it first.</h2>
+          <p>Join the Panoptai waitlist for website owners and agencies.</p>
+          <div class="signup" id="signup" data-placement="footer">
+            <form aria-label="Panoptai early access">
+              <label class="input"
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  class="lucide lucide-mail"
+                  aria-hidden="true"
+                >
+                  <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"></path>
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect></svg
+                ><input
+                  name="email"
+                  placeholder="Work email address"
+                  type="email"
+                  aria-label="Work email address"
+                  aria-describedby="footer-note"
+                  required
+                  maxlength="254"
+                  pattern=".+@.+[.].+"
+                  title="Enter your full email address, including the domain."
+                  autocomplete="email" /></label
+              ><input class="extra" aria-hidden="true" tabindex="-1" autocomplete="off" name="extra" /><button
+                class="primary"
+                type="submit"
+              >
+                Get early access
+              </button>
+            </form>
+            <p class="note" id="footer-note">We’ll only email you about Panoptai early access.</p>
           </div>
         </div>
-        <p class="analogy-footnote">They log inside their platforms. We govern across all of them.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- PRICING -->
-  <section class="section" id="pricing">
-    <div class="container">
-      <div class="section-label">Pricing</div>
-      <h2 class="section-title">Start with a free audit.<br />Upgrade when you see the risk.</h2>
-      <p class="section-sub">Most customers discover material risk within the first 48 hours.</p>
-
-      <div class="pricing-grid">
-        <div class="pricing-card">
-          <div class="pricing-tier">Audit</div>
-          <div class="pricing-price">Free</div>
-          <div class="pricing-desc">A 14-day read-only deployment to show you what's happening. No credit card. No commitment.</div>
-          <ul class="pricing-features">
-            <li>Browser extension capture</li>
-            <li>Claude Code integration</li>
-            <li>Risk report at end of trial</li>
-            <li>Shadow AI detection</li>
-            <li>Up to 5 users</li>
-          </ul>
-          <a href="#contact" class="btn btn-ghost btn-full">Start free audit</a>
-        </div>
-
-        <div class="pricing-card pricing-card-featured">
-          <div class="pricing-tier">Govern</div>
-          <div class="pricing-price">$12<span>/user/mo</span></div>
-          <div class="pricing-desc">Full governance for teams actively using AI tools.</div>
-          <ul class="pricing-features">
-            <li>Everything in Audit</li>
-            <li>Policy engine</li>
-            <li>Real-time alerts (Slack + email)</li>
-            <li>API gateway proxy</li>
-            <li>Compliance report exports</li>
-            <li>Customer-controlled storage</li>
-            <li>Unlimited users</li>
-          </ul>
-          <a href="#contact" class="btn btn-primary btn-full">Request access</a>
-        </div>
-
-        <div class="pricing-card">
-          <div class="pricing-tier">Enterprise</div>
-          <div class="pricing-price">Custom</div>
-          <div class="pricing-desc">For regulated industries and large-scale deployments.</div>
-          <ul class="pricing-features">
-            <li>Everything in Govern</li>
-            <li>Self-hosted / VPC deployment</li>
-            <li>SIEM / DLP / CASB integrations</li>
-            <li>Endpoint telemetry agent</li>
-            <li>Identity provider SSO</li>
-            <li>SLA + dedicated support</li>
-            <li>Custom data residency</li>
-          </ul>
-          <a href="#contact" class="btn btn-ghost btn-full">Talk to us</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA / CONTACT -->
-  <section class="section section-cta" id="contact">
-    <div class="container">
-      <div class="cta-block">
-        <div class="cta-glow" aria-hidden="true"></div>
-        <h2 class="cta-title">Are your employees leaking sensitive data into AI tools?</h2>
-        <p class="cta-sub">Most companies don't know. A 14-day audit will tell you — at no cost, with no disruption to employees.</p>
-        <form class="cta-form" id="contact-form" data-endpoint="https://panoptai-contact.netlify.app/api/contact">
-          <label class="sr-only" for="cf-name">Your name</label>
-          <input id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" maxlength="100" required />
-          <label class="sr-only" for="cf-email">Work email</label>
-          <input id="cf-email" name="email" type="email" placeholder="Work email" autocomplete="email" inputmode="email" maxlength="254" required />
-          <label class="sr-only" for="cf-company">Company</label>
-          <input id="cf-company" name="company" type="text" placeholder="Company" autocomplete="organization" maxlength="150" required />
-          <label class="sr-only" for="cf-size">Company size</label>
-          <select id="cf-size" name="size">
-            <option value="" disabled selected>Company size</option>
-            <option value="1–50">1–50</option>
-            <option value="51–200">51–200</option>
-            <option value="201–1000">201–1000</option>
-            <option value="1000+">1000+</option>
-          </select>
-          <div class="hp" aria-hidden="true">
-            <label for="cf-website">Leave this field empty</label>
-            <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
-          </div>
-          <button type="submit" class="btn btn-primary btn-lg">Request early access</button>
-          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
-        </form>
-        <p class="cta-footnote">No credit card. No sales call required. Results in 48 hours.</p>
-      </div>
-    </div>
-  </section>
-
-  </main>
-
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <a href="/" class="logo">
-            <span class="logo-icon" aria-hidden="true">⬡</span>
-            <span class="logo-text">Panopt<span class="logo-ai">AI</span></span>
-          </a>
-          <p>The AI usage compliance ledger for enterprise governance.</p>
-        </div>
-        <nav class="footer-links" aria-label="Footer">
-          <div class="footer-col">
-            <h3>Product</h3>
-            <a href="#how-it-works">How it works</a>
-            <a href="#features">Features</a>
-            <a href="#privacy">Privacy</a>
-            <a href="#pricing">Pricing</a>
-          </div>
-          <div class="footer-col">
-            <h3>Company</h3>
-            <a href="#contact">Contact</a>
-          </div>
-        </nav>
-      </div>
-      <div class="footer-bottom">
-        <span>© 2026 PanoptAI. All rights reserved.</span>
-        <span>Built for security teams, compliance officers, and the CISOs who sleep less than they should.</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="main.js" defer></script>
-</body>
+      </section>
+      <footer class="wrap">
+        <a class="brand" href="#top" aria-label="Panoptai home"
+          ><svg width="44" height="36" viewBox="0 0 52 42" fill="none" aria-hidden="true">
+            <path d="M2 21C9 10 17 5 26 5S43 10 50 21C43 32 35 37 26 37S9 32 2 21Z" stroke="currentColor" stroke-width="3.7"></path>
+            <circle cx="26" cy="21" r="10.6" stroke="currentColor" stroke-width="3.6"></circle>
+            <circle cx="26" cy="21" r="5.1" fill="currentColor"></circle></svg
+          >Panoptai</a
+        ><button type="button">Privacy</button>
+      </footer>
+      <dialog aria-labelledby="privacy-title">
+        <button type="button" aria-label="Close privacy">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-x"
+            aria-hidden="true"
+          >
+            <path d="M18 6 6 18"></path>
+            <path d="m6 6 12 12"></path>
+          </svg>
+        </button>
+        <h3 id="privacy-title">Early access privacy</h3>
+        <p>
+          When you sign up, Panoptai receives your email address, the signup time and which form you used. We’ll use this information only
+          to contact you about the early access programme.
+        </p>
+        <p>
+          Sign-ups are delivered to a private Panoptai inbox by our email provider, Resend. We don’t sell your details or sign you up for
+          other marketing. You can reply to any invitation to ask for your details to be removed.
+        </p>
+      </dialog>
+    </main>
+    <script src="/main.js" defer></script>
+  </body>
 </html>
