@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Panoptai — Website security for the age of AI</title>
+    <title>Panoptai — Stop Checkout Card Skimming &amp; Magecart Scripts</title>
     <meta
       name="description"
-      content="Your website can look normal while malicious scripts steal data or redirect visitors. Panoptai works to block them and alert you. Get early access."
+      content="Block unapproved checkout scripts and catch Magecart card skimmers before customers do. Browser security policies and page-change alerts — join early access."
     />
     <link rel="canonical" href="https://www.panoptai.io/" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -24,10 +24,10 @@
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Panoptai" />
-    <meta property="og:title" content="Panoptai — Website security for the age of AI" />
+    <meta property="og:title" content="Panoptai — Stop Checkout Card Skimming &amp; Magecart Scripts" />
     <meta
       property="og:description"
-      content="Attackers can use AI to write code that steals card details while your checkout looks unchanged. Panoptai works to block unapproved code and alerts you to suspicious changes."
+      content="Block unapproved checkout scripts and catch Magecart card skimmers before customers do. Built for site owners and web agencies — join early access."
     />
     <meta property="og:url" content="https://www.panoptai.io/" />
     <meta property="og:image" content="https://www.panoptai.io/og-image.png" />
@@ -35,10 +35,10 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Panoptai — Your website looks safe. Is it?" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Panoptai — Website security for the age of AI" />
+    <meta name="twitter:title" content="Panoptai — Stop Checkout Card Skimming &amp; Magecart Scripts" />
     <meta
       name="twitter:description"
-      content="Attackers can use AI to write code that steals card details while your checkout looks unchanged. Panoptai works to block unapproved code and alerts you to suspicious changes."
+      content="Block unapproved checkout scripts and catch Magecart card skimmers before customers do. Built for site owners and web agencies — join early access."
     />
     <meta name="twitter:image" content="https://www.panoptai.io/og-image.png" />
 
@@ -59,8 +59,92 @@
             "@id": "https://www.panoptai.io/#website",
             "url": "https://www.panoptai.io/",
             "name": "Panoptai",
-            "publisher": { "@id": "https://www.panoptai.io/#organization" },
+            "publisher": {
+              "@id": "https://www.panoptai.io/#organization"
+            },
             "inLanguage": "en"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://www.panoptai.io/#app",
+            "name": "Panoptai",
+            "applicationCategory": "SecurityApplication",
+            "operatingSystem": "Web",
+            "url": "https://www.panoptai.io/",
+            "description": "In-development website security tool that blocks unapproved scripts and data destinations using browser security policies and alerts site owners and agencies when key checkout pages change.",
+            "publisher": {
+              "@id": "https://www.panoptai.io/#organization"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://www.panoptai.io/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Panoptai available yet?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Panoptai is in development. Join the early access list and we’ll contact you when you can try it. Signing up saves your email address and doesn’t start a website scan."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can Panoptai stop an attack?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "That’s the goal. The first release will block scripts and data destinations you haven’t approved, using browser security policies, and alert you to changes it can’t block. Some attacks will still get through, such as a change inside a script you already trust. No security tool stops every attack."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is this different from uptime monitoring?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "An uptime monitor can tell you your checkout is responding. Panoptai will check what the page actually loads, where it sends data and how that behaviour changes, even when the checkout still works."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can it tell if an attacker used AI?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. The same change can be made by hand or with an AI tool. Panoptai will look for the consequences on your pages, regardless of how the code was written."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I monitor sites for multiple clients?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We’re designing Panoptai for agencies as well as site owners. The plan is to group related alerts across your verified sites so you can see which clients share an affected script."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Panoptai help with PCI DSS 4.0.1 requirements 6.4.3 and 11.6.1?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes — that’s the exact problem we’re building for. PCI DSS 4.0.1 asks sites that take card payments to keep an inventory of payment-page scripts and watch for unauthorised changes. Panoptai is being built to enforce an approved script list through browser security policies and alert you when key checkout pages change. (It’s a practical layer, not a formal QSA audit on its own.)"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What is Magecart or checkout card skimming?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "It’s when an attacker slips a small piece of JavaScript onto your checkout page — often through a compromised plugin or third-party tag — that quietly copies card details to another domain. Payments still go through normally, so uptime checks and server antivirus usually miss it."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Will Panoptai work with WooCommerce, Shopify, or custom checkouts?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We’re designing Panoptai to work across standard web checkouts (including WooCommerce, custom builds, and agency-managed client sites) using standard browser security policies and automated desktop and mobile page checks. Exact platform guides will roll out during early access."
+                }
+              }
+            ]
           }
         ]
       }
@@ -127,7 +211,7 @@
                 ></path></svg
               >Website security in the AI era
             </p>
-            <h1>Your website<br />looks safe.<br /><em>Is it?</em></h1>
+            <h1>Your website <br />looks safe. <br /><em>Is it?</em></h1>
             <p class="copy">
               Attackers can use AI to write code that steals card details while your checkout looks unchanged. Panoptai works to block
               unapproved code and alerts you to suspicious changes.
@@ -277,7 +361,7 @@
               <path d="M12 17h.01"></path></svg
             >The threat
           </p>
-          <h2>One small change.<br />Real damage.</h2>
+          <h2>One small change. <br />Real damage.</h2>
           <p class="description">
             AI helps attackers write and adapt malicious code faster. Once that code reaches your site, even a familiar page can put
             customers at risk.
@@ -645,6 +729,72 @@
             <p>
               We’re designing Panoptai for agencies as well as site owners. The plan is to group related alerts across your verified sites
               so you can see which clients share an affected script.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Does Panoptai help with PCI DSS 4.0.1 requirements 6.4.3 and 11.6.1?<svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-chevron-down"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <p>
+              Yes — that’s the exact problem we’re building for. PCI DSS 4.0.1 asks sites that take card payments to keep an inventory of payment-page scripts and watch for unauthorised changes. Panoptai is being built to enforce an approved script list through browser security policies and alert you when key checkout pages change. (It’s a practical layer, not a formal QSA audit on its own.)
+            </p>
+          </details>
+          <details>
+            <summary>
+              What is Magecart or checkout card skimming?<svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-chevron-down"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <p>
+              It’s when an attacker slips a small piece of JavaScript onto your checkout page — often through a compromised plugin or third-party tag — that quietly copies card details to another domain. Payments still go through normally, so uptime checks and server antivirus usually miss it.
+            </p>
+          </details>
+          <details>
+            <summary>
+              Will Panoptai work with WooCommerce, Shopify, or custom checkouts?<svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-chevron-down"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </summary>
+            <p>
+              We’re designing Panoptai to work across standard web checkouts (including WooCommerce, custom builds, and agency-managed client sites) using standard browser security policies and automated desktop and mobile page checks. Exact platform guides will roll out during early access.
             </p>
           </details>
         </div>

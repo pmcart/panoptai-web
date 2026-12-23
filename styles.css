@@ -135,7 +135,7 @@ dialog::backdrop{background:#000b}
  .cta{font-size:.86rem;padding:8px 12px;margin:0 12px 0 auto}.bar{height:68px}
  .heroInner{display:grid;grid-template-columns:100%;padding:45px 0 42px;text-align:center}
  .intro{display:contents}.intro .eyebrow{justify-content:center;order:1;font-size:.74rem;gap:8px}.intro h1{order:2;font-size:clamp(2.9rem,11.4vw,4.7rem);margin:18px 0 0;letter-spacing:-.06em;line-height:1.035}
- h1 br:last-of-type{display:none}h1 em{margin-left:.22em}
+ h1 br:last-of-type{display:none}
  .visual{position:relative;left:50%;top:0;transform:translateX(-50%);width:min(136%,590px);order:3;aspect-ratio:1.93;overflow:hidden;mask-image:linear-gradient(transparent,#000 15%,#000 85%,transparent)}
  .visual canvas{position:absolute;top:50%;transform:translateY(-50%);height:auto;width:100%}
  .reticle{inset:14% 20%}
